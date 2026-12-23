@@ -1,130 +1,125 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <title>De Platenkast</title>
-<meta name="claude:search" content="A shared vinyl record collection for a group of friends. Everyone has a shelf of coloured record spines; you pull out a record, add, edit or remove one, keep a wish list with priorities, reserve a gift and see who owns the same albums. Bold pink and oxblood seventies look, like a personal Discogs or a record-shop shelf.">
+<link rel="artifact-thumbnail" href="deel.png">
+<meta name="claude:search" content="A shared vinyl record collection for a group of friends, made for the phone first. A clear alphabetical list with small sleeves and an A to Z strip, a cover grid, search and filters; tap a record to see, edit or remove it. Also a wish list with priorities, gift reservations and who owns the same albums. White with navy, cobalt and a yellow header, like a personal Discogs.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Dela+Gothic+One&family=Figtree:wght@400;500;700&display=swap">
+<meta name="description" content="Jeroen, Lourens en Duko delen hier hun lp’s. Kijk wie wat in de kast heeft, wat je kunt lenen en welke platen nog op de verlanglijst staan.">
+<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="De Platenkast">
+<meta property="og:title" content="De Platenkast"><meta property="og:description" content="Jeroen, Lourens en Duko delen hier hun lp’s. Kijk wie wat in de kast heeft, wat je kunt lenen en welke platen nog op de verlanglijst staan.">
+<meta property="og:url" content="https://jeroenhut.github.io/platencollecties/"><meta property="og:image" content="https://jeroenhut.github.io/platencollecties/deel.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Logo van De Platenkast: een plaat met een label in drie kleuren">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffca1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2246%22%20fill%3D%22%2310203a%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%234a5d80%22%20stroke-width%3D%221.500%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2238%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2231%22/%3E%3C/g%3E%3Cpath%20d%3D%22M50%2050V28A22%2022%200%200%201%2069.050%2061z%22%20fill%3D%22%23e8432a%22/%3E%3Cpath%20d%3D%22M50%2050L69.050%2061A22%2022%200%200%201%2030.950%2061z%22%20fill%3D%22%232f86d6%22/%3E%3Cpath%20d%3D%22M50%2050L30.950%2061A22%2022%200%200%201%2050%2028z%22%20fill%3D%22%2317a27c%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%225%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7b3c2,#2b0a18);--ink:light-dark(#3a0a1c,#ffd3dc);--wood:light-dark(#3a0a1c,#12030a);--wood2:light-dark(#5a1a31,#4a1a2e);--card:light-dark(#fff3f4,#421527);--line:light-dark(#3a0a1c33,#ffd3dc33);--hot:light-dark(#c92a10,#ff7a55);--hotink:light-dark(#fff,#2b0a18);--soft:light-dark(#fbd0d9,#5a2238)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101b2a);--ink:light-dark(#10203a,#eef3f9);--mut:light-dark(#516078,#a5b3c6);--soft:light-dark(#edf1f6,#1d2b3f);--line:light-dark(#d8dfe8,#2d3d54);--act:light-dark(#1b4dbb,#9dbcff);--acti:light-dark(#fff,#0c1a33);--sun:#ffca1a;--err:light-dark(#b3261e,#ffaaa0);--bar:68px;--tab:0px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,3.6vw,34px)}h3{font-size:19px}p{margin:0}
-.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+html{scroll-padding-top:calc(var(--bar) + 8px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-weight:750;line-height:1.12;margin:0;text-wrap:balance}h1,h2{font-stretch:118%;letter-spacing:-.01em}
+h1{font-size:clamp(24px,4.5vw,38px)}h2{font-size:clamp(22px,3vw,28px)}h3{font-size:18px}p{margin:0}
+.w{max-width:1200px;margin:auto;padding-inline:clamp(16px,3.5vw,36px)}
 button,input,select,textarea{font:inherit;color:inherit}
-button,.b{min-height:44px;border:2px solid var(--ink);background:none;border-radius:99px;padding:8px 18px;font-weight:700;cursor:pointer;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-button:hover,.b:hover{background:var(--soft)}.hot{background:var(--hot);border-color:var(--hot);color:var(--hotink)}.hot:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-input,select,textarea{font-size:16px;min-height:44px;width:100%;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:8px 12px}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}[hidden]{display:none!important}
+button,.b{min-height:44px;border:0;background:var(--soft);border-radius:8px;padding:8px 16px;font-weight:650;cursor:pointer;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.2}
+button:hover,.b:hover{background:var(--line)}.hot{background:var(--act);color:var(--acti)}.hot:hover{background:var(--ink);color:var(--bg)}
+input,select,textarea{font-size:16px;min-height:44px;width:100%;background:var(--bg);border:1px solid var(--mut);border-radius:8px;padding:8px 12px}
+select{text-overflow:ellipsis}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:719px){:root{--tab:calc(62px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--sun);color:#10203a}
+header .w{display:flex;align-items:center;gap:10px 28px;padding-block:14px}
+header h1{white-space:nowrap;margin-right:auto;display:flex;align-items:center;gap:10px}header h1 svg{width:1.55em;height:1.55em;flex:none}@media(max-width:430px){header h1{font-size:clamp(17px,5.300vw,23px);gap:8px}header .w{gap:10px}.me select{max-width:108px}}
+.me{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}.me select{width:auto;max-width:130px;background:#fff;border:0;color:#10203a;font-weight:650}.me option{background:#fff}
+@media(max-width:430px){.me span{display:none}}
+nav{display:flex;gap:4px}
+nav a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:8px;color:inherit;text-decoration:none;font-weight:650}
+nav a[aria-current]{background:#10203a;color:#fff}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+@media(max-width:719px){nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);color:var(--mut);border-top:1px solid var(--line);padding:4px 8px env(safe-area-inset-bottom,0px);height:var(--tab)}
+nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:4px;font-size:13px}nav a[aria-current]{background:none;color:var(--act)}}
+
+main{padding-bottom:48px;min-height:75vh}
+.find{position:sticky;top:0;z-index:3;background:var(--bg)}
+.find .w{display:flex;gap:10px;height:var(--bar);align-items:center}
+.find input{flex:1;background:var(--soft);border-color:transparent}.find button{flex:none}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px}
+.who button{flex-direction:column;gap:3px;padding:9px 4px;min-height:58px;font-size:15px}.who button b{font-size:20px;font-weight:750;line-height:1}
+.who button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.opt{display:flex;gap:8px;padding-top:8px}.opt select{flex:1 1 0;background:var(--soft);border-color:transparent;padding-inline:8px}.opt button{flex:none}
+@media(min-width:720px){.kop{display:flex;gap:12px;align-items:center}.who{flex:1 1 50%}.opt{padding:0;flex:1 1 50%}}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;color:var(--mut)}
+.cnt button{background:none;color:var(--act);padding-inline:0;text-decoration:underline;text-underline-offset:4px}
+#msg{padding:14px 0;font-weight:600}
+.lt{position:sticky;top:var(--bar);z-index:2;background:var(--bg);padding:12px 0 6px;font-size:20px;font-stretch:118%;font-weight:750;border-bottom:2px solid var(--ink);scroll-margin-top:var(--bar)}
+.rows{scroll-margin-top:50px;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));column-gap:32px}
+.row{width:100%;background:none;border-radius:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:2px 14px;padding:9px 0;text-align:left;justify-content:stretch;align-items:center;font-weight:400;height:100%}
+.row:hover{background:var(--soft)}
+.row svg,.row img{width:56px;height:56px;object-fit:cover;display:block}
+.row b{display:block;font-size:17px;font-weight:650;line-height:1.22;overflow-wrap:anywhere}.row span{display:block;color:var(--mut);font-size:15px;line-height:1.3}
+.row .yr{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}.row .ow{font-size:13px;display:flex;gap:5px;align-items:center;justify-content:flex-end}.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.tag{display:inline-block!important;border-radius:4px;padding:2px 7px;font-size:13px!important;font-weight:650;background:var(--soft);color:var(--ink)!important;margin:5px 5px 0 0}.tag.p1{background:var(--sun);color:#10203a!important}
+.az{position:fixed;right:0;bottom:calc(var(--tab) + 10px);z-index:4;display:none;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none;padding:4px 0}
+.az button{all:unset;cursor:pointer;width:26px;height:min(19px,calc((100dvh - 230px)/26));font-size:12px;font-weight:700;text-align:center;color:var(--act);display:grid;place-items:center}.az button:focus-visible{outline:2px solid var(--act)}
+@media(max-width:719px){.az.on{display:flex}.haz{padding-right:16px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 14px;padding-top:14px}
+.cv{background:none;border-radius:0;padding:0;display:block;text-align:left;font-weight:400}.cv:hover{background:none}.cv:hover b{text-decoration:underline}
+.cv svg,.cv img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.cv b{display:block;margin-top:9px;line-height:1.22;font-weight:650;overflow-wrap:anywhere}.cv span{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.empty{background:var(--soft);border-radius:8px;margin-top:20px;padding:36px 20px;display:grid;justify-items:start;gap:12px}
+.wt{padding-top:24px}.wt p{margin-top:6px;max-width:62ch;color:var(--mut)}
+.wt .opt{padding-top:16px;flex-wrap:wrap;max-width:620px}.wt .hot{flex:1 1 auto}@media(max-width:520px){.wt .hot{flex-basis:100%}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 48px;padding-top:26px}
+.two h2{margin-bottom:10px}.two p{max-width:60ch;color:var(--mut)}.two p button{color:var(--ink)}
+.dr{display:grid;grid-template-columns:46px minmax(0,1fr) 28px;gap:10px;align-items:center;padding:4px 0;font-weight:650;font-variant-numeric:tabular-nums}.dr span:last-child{text-align:right}
+.dr div{display:flex;height:26px;gap:2px}.dr div i{height:100%}
+.pl{list-style:none;margin:0;padding:0}.pl li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;justify-content:space-between;align-items:center}.pl li>span:last-child{flex:none;max-width:48%;text-align:right;font-weight:650}.pl small{font-size:14px;color:var(--mut);display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}.key i{margin-right:7px}
+footer{border-top:1px solid var(--line);padding-bottom:var(--tab)}footer .w{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:14px;align-items:center;justify-content:space-between;color:var(--mut);font-size:15px}footer a{color:var(--ink);font-weight:650;display:inline-flex;align-items:center;gap:9px;min-height:44px;text-underline-offset:4px}
+.ro :is(#add,#wadd,#padd,.me,[data-a=edit],[data-a=del],[data-buy],[data-gift],[data-wedit],[data-p],[data-bulk]){display:none}
+
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:12px;width:min(820px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#08111fb8}
+.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.stage{background:var(--c,#1d2b3f);padding:32px 24% 32px 28px;display:grid;align-items:center;position:relative;overflow:hidden}
+.stage .sl{position:relative;z-index:1}.stage .sl svg,.stage .sl img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.disc{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;right:4%;top:50%;margin-top:-31%}.spin .disc{animation:sp 4s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+.info{padding:26px}.info h2{margin:0 0 4px;overflow-wrap:anywhere}.info dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;margin:16px 0}.info dt{color:var(--mut)}.info dd{margin:0;font-weight:650}.info .y{margin-top:14px}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.act .hot{grid-column:1/-1}
+.x{position:absolute;right:12px;top:12px;z-index:3;width:44px;padding:0;background:var(--bg);font-size:24px}
+form{padding:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}form h2,form .full{grid-column:1/-1}form label{font-weight:650;display:grid;gap:5px;align-content:start}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.sw button{width:44px;min-height:44px;padding:0;border:1px solid var(--line);background:var(--c)}.sw button[aria-pressed=true]{outline:3px solid var(--act);outline-offset:2px}
+.err{color:var(--err);font-weight:650}
+@media(max-width:640px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:94dvh}.det{grid-template-columns:minmax(0,1fr)}.stage{padding:24px 42% 24px 20px}.disc{width:46%;margin-top:-23%;right:12%}.info,form{padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}form label:not(.half){grid-column:1/-1}}
+#toast{position:fixed;left:50%;bottom:calc(var(--tab) + 14px);transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 8px 6px 16px;display:flex;gap:12px;align-items:center;font-weight:600;width:max-content;max-width:calc(100vw - 24px);min-height:52px;z-index:9}#toast span{padding-right:8px}@media(max-width:350px){header h1 svg{display:none}}#toast button{background:none;text-decoration:underline;text-underline-offset:4px;padding-inline:8px}
 </style></head><body>
-
-<style>
-header .w{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-block:22px 18px}
-header h1{white-space:nowrap}
-header h1{flex:1 1 300px}
-.me{display:flex;align-items:center;gap:8px;font-weight:700}.me select{width:auto;border-radius:99px;padding-inline:16px}
-nav .w{display:flex;gap:6px;flex-wrap:wrap}
-nav a{font-weight:700;font-size:18px;color:inherit;text-decoration:none;padding:10px 16px;border-radius:14px 14px 0 0;min-height:46px}
-nav a[aria-current]{background:var(--wood);color:#ffd3dc}
-</style>
-<header><div class="w"><h1>De Platenkast</h1>
-<label class="me" for="me">Ik ben <select id="me"></select></label></div>
-<nav aria-label="Onderdelen"><div class="w"><a href="#kast">Kast</a><a href="#wensen">Verlanglijst</a><a href="#samen">Samen</a></div></nav></header>
-
-<style>
-.bar{background:var(--wood);color:#ffd3dc}
-.bar .w{display:flex;flex-wrap:wrap;gap:10px;padding-block:14px;align-items:center}
-.bar input,.bar select{background:#ffffff14;border-color:#ffd3dc66;color:#ffd3dc}.bar option{color:#3a0a1c;background:#fff}.bar ::placeholder{color:#ffd3dcb0}
-.bar input{flex:1 1 200px;width:auto}.bar select{flex:0 1 auto;width:auto;max-width:100%}
-.bar button{border-color:#ffd3dc66}.bar button:hover{background:#ffffff22}.bar .hot{background:#ff6a45;border-color:#ff6a45;color:#2b0a18}.bar .hot:hover{background:#ffd3dc;color:#2b0a18}
-.who{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
-.who button[aria-pressed=true]{background:#ffd3dc;color:#3a0a1c;border-color:#ffd3dc}
-.who i{width:14px;height:14px;border-radius:50%;flex:none}
-.who span{font-weight:500;opacity:.8}
-#msg{padding:14px 0;font-weight:500}
-.shelfhead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding-block:30px 14px}
-.shelfhead p{flex:1 1 200px}
-.shelf{--h:300px;--g:22px;display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-start;row-gap:var(--g);padding:0 14px var(--g);border-inline:14px solid var(--wood);min-height:calc(var(--h) + var(--g));
-background:repeating-linear-gradient(var(--wood2) 0 calc(var(--h) - 60px),var(--wood) var(--h),var(--wood) calc(var(--h) + var(--g)));box-shadow:0 -14px 0 var(--wood)}
-.sp{position:relative;height:var(--h);min-height:0;border:0;border-radius:3px 3px 1px 1px;padding:12px 0;width:27px;flex:none;display:block;overflow:hidden;text-align:left;font:600 15px/27px "Barlow Condensed",sans-serif;writing-mode:vertical-rl;white-space:nowrap;text-overflow:ellipsis;transition:transform .18s;box-shadow:inset 2px 0 0 #ffffff30,inset -3px 0 0 #00000038}
-.sp:hover,.sp:focus-visible{transform:translateY(-14px);background:var(--c);z-index:1}
-.sp b{font-weight:600}.sp span{font-weight:500;opacity:.85}
-.empty{width:100%;height:var(--h);display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;color:#ffd3dc;padding:16px}
-.empty .hot{background:#ff6a45;border-color:#ff6a45;color:#2b0a18}
-@media(max-width:600px){.shelf{--h:240px;border-inline-width:8px;padding-inline:6px}.sp{font-size:14px}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:22px 16px}
-.cv{all:unset;cursor:pointer;display:block;box-sizing:border-box}.cv:hover{background:none}.cv:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
-.cv svg,.cv img,.mini svg,.mini img{width:100%;aspect-ratio:1;object-fit:cover;display:block;box-shadow:0 6px 0 #0000002e;transition:transform .18s}.cv:hover svg,.cv:hover img{transform:translateY(-5px)}
-.cv b{display:block;margin-top:14px;line-height:1.25}.cv span{display:block;font-size:14px}
-.list{width:100%;border-collapse:collapse}.list td,.list th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.list th{font-size:14px}
-.list button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}.list button:focus-visible{outline:3px solid var(--hot)}
-main{padding-bottom:70px;min-height:70vh}
-</style>
+<header><div class="w"><h1><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#10203a"/><g fill="none" stroke="#4a5d80" stroke-width="1.500"><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="31"/></g><path d="M50 50V28A22 22 0 0 1 69.050 61z" fill="#e8432a"/><path d="M50 50L69.050 61A22 22 0 0 1 30.950 61z" fill="#2f86d6"/><path d="M50 50L30.950 61A22 22 0 0 1 50 28z" fill="#17a27c"/><circle cx="50" cy="50" r="5" fill="#fff"/></svg>De Platenkast</h1>
+<nav aria-label="Onderdelen"><a href="#kast"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><circle cx="12" cy="12" r="3"/></svg>Platen</a><a href="#wensen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200L12 16.900 6.400 20l1.300-6.200L3 9.500l6.300-.7z" stroke-linejoin="round"/></svg>Verlanglijst</a><a href="#samen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="12" r="6"/><circle cx="15.500" cy="12" r="6"/></svg>Samen</a></nav>
+<label class="me" for="me"><span>Ik ben</span><select id="me" aria-label="Ik ben"></select></label></div></header>
 <main>
 <section id="v-kast" hidden>
-<div class="bar"><div class="w"><div class="who" id="who" role="group" aria-label="Wiens kast"></div>
-<input id="q" type="search" placeholder="Zoek artiest of album" aria-label="Zoek artiest of album">
-<select id="srt" aria-label="Sorteren"><option value="a">Op artiest</option><option value="y">Op jaar</option><option value="n">Laatst toegevoegd</option></select>
-<select id="dec" aria-label="Decennium"></select>
-<select id="vw" aria-label="Weergave"><option value="r">Ruggen</option><option value="h">Hoezen</option><option value="l">Lijst</option></select>
-<button id="rnd">Draai een plaat</button><button class="hot" id="add">Plaat toevoegen</button></div></div>
-<div class="w"><p id="msg" role="status">De kast gaat open…</p><div id="kast"></div></div>
+<div class="find"><div class="w"><input id="q" type="search" placeholder="Zoek artiest of album" aria-label="Zoek artiest of album"><button class="hot" id="add">Toevoegen</button></div></div>
+<div class="w"><div class="kop"><div class="who" id="who" role="group" aria-label="Van wie"></div>
+<div class="opt"><select id="srt" aria-label="Sorteren"><option value="a">Op artiest</option><option value="y">Op jaar</option><option value="n">Nieuwste eerst</option></select>
+<select id="dec" aria-label="Decennium"></select><button id="vw"></button></div></div>
+<p id="msg" role="status">De platen worden geladen…</p>
+<div id="kast"></div></div><div class="az" id="az" role="group" aria-label="Spring naar letter"></div>
 </section>
-
-<style>
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.wt{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;padding-block:30px 6px}.wt>div:first-child{flex:1 1 320px}.wt p{margin-top:8px;max-width:62ch}
-.tools select{width:auto;border-radius:99px;padding-inline:16px}
-.wg{padding-top:34px}.wg h3{font-size:22px;padding-bottom:14px}
-.ws{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:14px}
-.wi{background:var(--card);border-radius:18px;padding:16px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 16px;align-content:start}
-.wi .mini{grid-row:span 2}.wi h4{margin:0;font-size:18px;line-height:1.2}.wi .t{line-height:1.45;margin-top:6px;font-size:15px}
-.wi .ft{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.wi button,.wi .b{padding-inline:14px;font-size:15px;border-width:1.5px}
-.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:14px;font-weight:700;background:var(--soft);margin:6px 6px 0 0}.tag.p1{background:var(--hot);color:var(--hotink)}.tag.own{background:var(--ink);color:var(--bg)}
-</style>
 <section id="v-wensen" hidden><div class="w">
-<div class="wt"><div><h2 id="wtitle">Verlanglijst</h2><p id="wsub"></p></div>
-<div class="tools"><select id="wwho" aria-label="Verlanglijst van"></select><select id="wpr" aria-label="Prioriteit"><option value="0">Alles</option><option value="1">Hoogste prioriteit</option><option value="2">Graag</option><option value="3">Ooit</option></select><button class="hot" id="wadd">Wens toevoegen</button></div></div>
+<div class="wt"><h2 id="wtitle">Verlanglijst</h2><p id="wsub"></p>
+<div class="opt"><select id="wwho" aria-label="Verlanglijst van"></select><select id="wpr" aria-label="Prioriteit"><option value="0">Alle wensen</option><option value="1">Hoogste prioriteit</option><option value="2">Graag</option><option value="3">Ooit</option></select><button class="hot" id="wadd">Wens toevoegen</button></div></div>
 <div id="wens"></div></div></section>
-
-<style>
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 48px;padding-top:34px}
-.two h2{margin-bottom:14px}.two p{max-width:60ch}
-.dr{display:grid;grid-template-columns:52px minmax(0,1fr) 34px;gap:10px;align-items:center;padding:5px 0;font-weight:700}
-.dr div{display:flex;height:30px;border-radius:4px;overflow:hidden}.dr div i{height:100%}
-.pl{list-style:none;margin:0;padding:0}.pl li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;justify-content:space-between}.pl li>span:last-child{flex:none;font-weight:700}
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}.key i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-1px}
-</style>
 <section id="v-samen" hidden><div class="w"><div class="two">
-<div><h2>Wat we samen hebben</h2><div class="key" id="key"></div><div id="decs"></div></div>
-<div><h2>Grootste stapels</h2><ul class="pl" id="tops"></ul></div>
-<div><h2>Dubbel in de vriendengroep</h2><div id="dup"></div></div>
 <div><h2>Kun je lenen</h2><div id="loan"></div></div>
-<div><h2>De mensen</h2><ul class="pl" id="ppl"></ul><p style="margin-top:14px"><button id="padd">Iemand toevoegen</button></p></div>
+<div><h2>Hebben jullie allebei</h2><div id="dup"></div></div>
+<div><h2>Platen per decennium</h2><div class="key" id="key"></div><div id="decs"></div></div>
+<div><h2>Meeste platen van</h2><ul class="pl" id="tops"></ul></div>
+<div><h2>De groep</h2><ul class="pl" id="ppl"></ul><p style="margin-top:14px"><button id="padd">Iemand toevoegen</button></p></div>
 <div><h2>Reservekopie</h2><p>Bewaar alle platen en wensen als bestand dat je in Excel kunt openen.</p><p style="margin-top:14px"><button id="csv">Download als CSV</button></p></div>
 </div></div></section>
 </main>
-<style>footer{background:var(--wood);color:#ffd3dc}footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:20px;align-items:center;justify-content:space-between}footer a{color:inherit;font-weight:700;display:inline-flex;align-items:center;gap:9px;min-height:44px;text-underline-offset:4px}
-.ro :is(#add,#wadd,#padd,.me,[data-a=edit],[data-a=del],[data-buy],[data-gift],[data-wedit],[data-p],[data-bulk]){display:none}</style>
 <footer><div class="w"><span id="ro">Samen bijgehouden door de groep</span><a href="https://github.com/jeroenhut/platencollecties" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.600 7.600 0 0 1 4 0c1.500-1 2.200-.8 2.200-.8.4 1.100.2 1.900.1 2.100.5.5.8 1.200.8 2.100 0 3.100-1.900 3.700-3.600 3.900.3.300.5.800.5 1.500v2.200c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg>Code op GitHub</a></div></footer>
-
-<style>
-dialog{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:24px;width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 24px 80px #0008}
-dialog::backdrop{background:#1a0410cc}
-.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
-.stage{background:var(--c,#5a1a31);padding:36px 20% 36px 28px;display:grid;align-items:center;position:relative;overflow:hidden}
-.stage .sl{position:relative;z-index:1}.stage .sl svg,.stage .sl img{width:100%;aspect-ratio:1;object-fit:cover;display:block;box-shadow:0 10px 30px #0007}
-.disc{position:absolute;width:66%;aspect-ratio:1;border-radius:50%;right:3%;top:50%;margin-top:-33%;animation:sp 6s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
-.info{padding:28px}.info h2{margin-bottom:4px}.info dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:16px 0}.info dt{opacity:.75}.info dd{margin:0;font-weight:700}
-.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-form{padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}form h2,form .full{grid-column:1/-1}form label{font-weight:700;display:grid;gap:5px;align-content:start}form small{font-weight:400;font-size:14px}
-.sw{display:flex;flex-wrap:wrap;gap:8px}.sw button{width:44px;min-height:44px;padding:0;border-radius:10px;background:var(--c)}.sw button[aria-pressed=true]{outline:3px solid var(--hot);outline-offset:2px}
-.err{color:var(--hot);font-weight:700}
-@media(max-width:640px){.det{grid-template-columns:minmax(0,1fr)}.stage{padding:26px 34% 26px 24px}.disc{width:56%;margin-top:-28%;right:5%}.info,form{padding:20px}form label:not(.half){grid-column:1/-1}}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 10px 8px 22px;display:flex;gap:12px;align-items:center;font-weight:700;max-width:calc(100vw - 24px);z-index:9}#toast button{border-color:currentColor;min-height:44px}#toast button:hover{background:#80808055}
-</style>
 <dialog id="dlg" aria-label="Plaat"></dialog>
 <div id="toast" role="status" hidden><span></span><button>Ongedaan maken</button></div>
 
@@ -132,7 +127,7 @@ form{padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const LS={get(k){try{return localStorage.getItem('pk-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('pk-'+k,v)}catch{}}};
 const PAL=['#d63a26','#ee7a3a','#f0c23c','#4f9a5a','#4d9aa5','#2f6fb0','#1f2a4d','#7a4a7d','#e39ab0','#e8dcbc','#f5f3ee','#8c8a88','#5a3a2a','#141316'];
-let db,assets,dl,people=[],recs=[],wish=[],got={},me=LS.get('me')||'',sel='',view='kast',open=null,frm=null,T;
+let db,assets,dl,people=[],recs=[],wish=[],got={},me=LS.get('me')||'',sel='',view='kast',open=null,frm=null,T,vw='l';
 const hx=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#8c8a88',lum=c=>{c=hx(c);return[1,3,5].reduce((s,i,n)=>s+parseInt(c.substr(i,2),16)*[.3,.59,.11][n],0)},on=c=>lum(c)>135?'#1a0a10':'#fff6f2';
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^the /,'').replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
@@ -146,40 +141,47 @@ const s=[()=>R(5).map(i=>`<circle cx="${x}" cy="200" r="${150-i*28}" fill="${[b,
 return`<svg viewBox="0 0 200 200" role="img" aria-label="Getekende hoes"><path fill="${c}" d="M0 0h200v200H0z"/>${[].concat(s).join('')}</svg>`}
 const cover=r=>/^[\w-]+$/.test(r.cover||'')?`<img src="/_blob/${r.cover}" alt="Hoes van ${esc(r.title)}" loading="lazy">`:art(r);
 const disc=c=>`<svg class="disc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#111"/>${[90,80,70,60,50].map(r=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#333"/>`).join('')}<path d="M100 100L60 8a100 100 0 0 1 40-8zM100 100l40 92a100 100 0 0 1-40 8z" fill="#ffffff1c"/><circle cx="100" cy="100" r="34" fill="${hx(c)}"/><path d="M78 88h44" stroke="${on(c)}" stroke-width="5"/><circle cx="100" cy="100" r="4" fill="#eee"/></svg>`;
-const links=r=>{const q=encodeURIComponent(r.artist+' '+r.title);return`<a class="b" href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Luister op Spotify</a><a class="b" href="https://www.discogs.com/search/?q=${q}&amp;type=all&amp;format_exact=Vinyl" target="_blank" rel="noopener">Zoek op Discogs</a>`};
+const links=r=>{const q=encodeURIComponent(r.artist+' '+r.title);return`<a class="b" href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify</a><a class="b" href="https://www.discogs.com/search/?q=${q}&amp;type=all&amp;format_exact=Vinyl" target="_blank" rel="noopener">Discogs</a>`};
 const others=r=>[...new Set(recs.filter(x=>x.owner!==r.owner&&key(x)===key(r)).map(x=>P(x.owner).name))];
 const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' en '+a.at(-1);
 
 function filt(){const q=$('q').value.trim().toLowerCase(),d=$('dec').value,s=$('srt').value;
 return recs.filter(r=>(!sel||r.owner===sel)&&(!d||Math.floor(r.year/10)*10==d)&&(!q||(r.artist+' '+r.title+' '+(r.note||'')).toLowerCase().includes(q))).sort((a,b)=>s==='n'?(b.at||0)-(a.at||0):s==='y'?(a.year||9999)-(b.year||9999)||sk(a).localeCompare(sk(b)):sk(a).localeCompare(sk(b))||(a.year||0)-(b.year||0))}
-const spine=r=>{const n=(r.artist+r.title).length,w=r.wide?52:25+hash(r.title)%8;return`<button class="sp" data-r="${esc(r.id)}" title="${esc(r.artist)}: ${esc(r.title)}" style="--c:${hx(r.color)};background:${hx(r.color)};color:${on(r.color)};width:${w}px;line-height:${w}px;height:calc(var(--h) - ${hash(r.artist)%9}px)"><b>${esc(r.artist)}</b>&ensp;<span>${esc(r.title)}</span></button>`};
-function kast(){const all=filt(),v=$('vw').value,flt=$('q').value||$('dec').value;
-$('who').innerHTML=[{id:'',name:'Iedereen',n0:recs.length},...people].map(p=>`<button data-w="${esc(p.id)}" aria-pressed="${sel===p.id}">${p.id?`<i style="background:${hx(p.color)}"></i>`:''}${esc(p.name)} <span>${p.id?recs.filter(r=>r.owner===p.id).length:recs.length}</span></button>`).join('');
-$('kast').innerHTML=people.filter(p=>!sel||p.id===sel).map(p=>{const l=all.filter(r=>r.owner===p.id),tot=recs.some(r=>r.owner===p.id);if(!l.length&&tot&&!sel)return'';
-const hd=`<div class="shelfhead"><h2>${esc(p.name)}</h2><p>${tot?l.length+(l.length===1?' plaat':' platen')+(flt?' gevonden':''):''}</p></div>`;
-if(!l.length)return hd+`<div class="shelf"><div class="empty"><h3>${tot?'Niets gevonden':'Deze plank is nog leeg'}</h3><p>${tot?'Probeer een andere zoekterm of een ander decennium.':'Voeg een plaat toe, of plak in één keer een hele lijst.'}</p>${tot?'':`<button class="hot" data-bulk="${esc(p.id)}">Lijst plakken</button>`}</div></div>`;
-return hd+(v==='r'?`<div class="shelf">${l.map(spine).join('')}</div>`:v==='h'?`<div class="grid">${l.map(r=>`<button class="cv" data-r="${esc(r.id)}">${cover(r)}<b>${esc(r.title)}</b><span>${esc(r.artist)}${r.year?', '+esc(r.year):''}</span></button>`).join('')}</div>`:`<table class="list"><thead><tr><th>Artiest</th><th>Album</th><th>Jaar</th></tr></thead><tbody>${l.map(r=>`<tr><td>${esc(r.artist)}</td><td><button data-r="${esc(r.id)}">${esc(r.title)}</button></td><td>${esc(r.year||'')}</td></tr>`).join('')}</tbody></table>`)}).join('')||'<div class="shelfhead"><h2>Niets gevonden</h2></div>'}
+const dot=c=>`<i class="dot" style="background:${hx(c)}"></i>`;
+const row=(r,at,right,extra='')=>`<li><button class="row" ${at}="${esc(r.id)}">${cover(r)}<div><b>${esc(r.title)}</b><span>${esc(r.artist)}</span>${extra}</div><div>${right}</div></button></li>`;
+const lett=r=>{const c=(sk(r)[0]||'#').toUpperCase();return/[A-Z]/.test(c)?c:'0-9'};
+function kast(){const l=filt(),s=$('srt').value,flt=$('q').value.trim()||$('dec').value,cn=i=>recs.filter(r=>!i||r.owner===i).length,tot=cn(sel),p=P(sel);
+$('who').innerHTML=[{id:'',name:'Iedereen'},...people].map(p=>`<button data-w="${esc(p.id)}" aria-pressed="${sel===p.id}"><b>${cn(p.id)}</b>${esc(p.name)}</button>`).join('');
+$('vw').textContent=vw==='h'?'Lijst':'Hoezen';$('vw').setAttribute('aria-label',vw==='h'?'Toon als lijst':'Toon als hoezen');
+const G=new Map;for(const r of l){const k=s==='a'?lett(r):s==='y'?(r.year?Math.floor(r.year/10)*10+'':'Jaar onbekend'):'';G.has(k)||G.set(k,[]);G.get(k).push(r)}
+const az=vw==='l'&&s==='a'&&l.length>25&&G.size>5;$('az').className='az'+(az?' on':'');$('az').innerHTML=az?[...G.keys()].map(k=>`<button data-l="${k}" aria-label="Naar ${k}">${k==='0-9'?'#':k}</button>`).join(''):'';
+$('kast').className=az?'haz':'';
+const ow=r=>sel?'':`<span class="ow">${dot(P(r.owner).color)}${esc(P(r.owner).name)}</span>`;
+$('kast').innerHTML=!l.length?(got.records||recs.length?`<div class="empty"><h2>${tot?'Niets gevonden':esc(sel?p.name+' heeft nog geen platen':'Nog geen platen')}</h2><p>${tot?'Probeer een andere zoekterm of een ander decennium.':'Voeg een plaat toe, of plak in één keer een hele lijst.'}</p>${tot?'':`<button class="hot" data-bulk="${esc(sel||me||people[0]?.id)}">Lijst plakken</button>`}</div>`:'')
+:`<div class="cnt"><span>${l.length} ${l.length===1?'plaat':'platen'}${flt?' gevonden':''}</span><button data-spin>Draai een plaat</button></div>`+[...G].map(([k,a])=>(k&&vw==='l'||k&&s==='y'?`<h3 class="lt" data-k="${k}">${k}</h3>`:'')+(vw==='h'?(s==='a'&&k!==[...G.keys()][0]?'':`<div class="grid">${(s==='a'?l:a).map(r=>`<button class="cv" data-r="${esc(r.id)}">${cover(r)}<b>${esc(r.title)}</b><span>${esc(r.artist)}${r.year?', '+esc(r.year):''}</span></button>`).join('')}</div>`):`<ul class="rows">${a.map(r=>row(r,'data-r',`<span class="yr">${esc(r.year||'')}</span>${ow(r)}`)).join('')}</ul>`)).join('')}
 
 const PR={1:'Hoogste prioriteit',2:'Graag',3:'Ooit'},GO=['Eerst deze','Gaten bij je helden','Je obsessies op vinyl','Nog niets van in de kast','Aanraders in jouw straatje'];
 function wens(){const w=$('wwho').value||'jeroen',pr=+$('wpr').value,p=P(w),a=wish.filter(x=>x.owner===w),l=a.filter(x=>!pr||x.prio===pr).sort((x,y)=>(x.n||1e9)-(y.n||1e9)||(x.at||0)-(y.at||0)),mine=me===w;
 $('wtitle').textContent='Verlanglijst van '+p.name;
-$('wsub').textContent=a.length?`${a.length} ${a.length===1?'plaat':'platen'} op de lijst, ${a.filter(x=>x.prio===1).length} met de hoogste prioriteit. ${mine?'Heb je er een gescoord? Dan verhuist die met één tik naar je kast.':'Cadeau-idee? Reserveer er een. Op deze site ziet '+p.name+' dat niet.'}`:'';
+$('wsub').textContent=a.length?`${a.length} ${a.length===1?'plaat':'platen'} op de lijst, ${a.filter(x=>x.prio===1).length} met de hoogste prioriteit. ${mine?'Gescoord? Tik op de plaat en zet hem bij je platen.':'Wil je er een geven? Tik op de plaat. '+p.name+' ziet dat op deze site niet.'}`:'';
 const gs=[...new Set(l.map(x=>x.group||'Overig'))].sort((x,y)=>(GO.indexOf(x)+1||99)-(GO.indexOf(y)+1||99));
-$('wens').innerHTML=gs.map(g=>`<div class="wg"><h3>${esc(g)}</h3><div class="ws">${l.filter(x=>(x.group||'Overig')===g).map(x=>{const h=[...new Set(recs.filter(r=>r.owner!==w&&key(r)===key(x)).map(r=>P(r.owner).name))];
-return`<article class="wi"><div class="mini">${cover(x)}</div><div><h4>${esc(x.title)}</h4>${esc(x.artist)}${x.year?', '+esc(x.year):''}</div><div><span class="tag p${+x.prio||2}">${PR[x.prio]||PR[2]}</span>${h.length?`<span class="tag own">${esc(and(h))} ${h.length>1?'hebben':'heeft'} deze</span>`:''}${!mine&&x.gift?`<span class="tag own">Cadeau van ${esc(P(x.gift).name)}</span>`:''}${x.max?`<span class="tag">Tot € ${esc(x.max)}</span>`:''}</div>${x.why||x.song?`<p class="t" style="grid-column:1/-1">${esc(x.why||'')}${x.song?` <b>Luister eerst: ${esc(x.song)}</b>`:''}</p>`:''}
-<div class="ft">${mine||!me?`<button class="hot" data-buy="${esc(x.id)}">Gescoord</button>`:x.gift?(x.gift===me?`<button data-gift="${esc(x.id)}">Toch niet geven</button>`:''):`<button class="hot" data-gift="${esc(x.id)}">Ik geef deze</button>`}<button data-wedit="${esc(x.id)}">Aanpassen</button><a class="b" href="https://open.spotify.com/search/${encodeURIComponent(x.artist+' '+x.title)}" target="_blank" rel="noopener">Spotify</a><a class="b" href="https://www.discogs.com/search/?q=${encodeURIComponent(x.artist+' '+x.title)}&amp;type=all&amp;format_exact=Vinyl" target="_blank" rel="noopener">Discogs</a></div></article>`}).join('')}</div></div>`).join('')||`<div class="shelf" style="margin-top:44px"><div class="empty"><h3>${a.length?'Niets met deze prioriteit':'Nog geen wensen'}</h3><p>${a.length?'Kies hierboven een andere prioriteit.':'Zet hier welke platen '+esc(p.name)+' nog zoekt.'}</p></div></div>`}
+$('wens').innerHTML=gs.map(g=>`<h3 class="lt" style="top:0;margin-top:22px">${esc(g)}</h3><ul class="rows">${l.filter(x=>(x.group||'Overig')===g).map(x=>{const h=hasit(x);return row(x,'data-wi',`<span class="yr">${esc(x.year||'')}</span>`,(x.prio===1&&g!==GO[0]?`<span class="tag p1">${PR[1]}</span>`:'')+(h.length?`<span class="tag">Te leen bij ${esc(and(h))}</span>`:'')+(!mine&&me&&x.gift?`<span class="tag">Cadeau van ${esc(P(x.gift).name)}</span>`:''))}).join('')}</ul>`).join('')||`<div class="empty"><h2>${a.length?'Niets met deze prioriteit':'Nog geen wensen'}</h2><p>${a.length?'Kies hierboven een andere prioriteit.':'Zet hier welke platen '+esc(p.name)+' nog zoekt.'}</p></div>`}
+const hasit=x=>[...new Set(recs.filter(r=>r.owner!==x.owner&&key(r)===key(x)).map(r=>P(r.owner).name))];
+function wdetail(id){const x=wish.find(w=>w.id===id);if(!x)return;open=frm=null;const mine=me===x.owner,h=hasit(x),g=!mine&&me&&x.gift;
+show(sheet(x,`<h2>${esc(x.title)}</h2><p>${esc(x.artist)}</p>${x.why?`<p class="y">${esc(x.why)}</p>`:''}<dl>${x.year?`<dt>Jaar</dt><dd>${esc(x.year)}</dd>`:''}<dt>Prioriteit</dt><dd>${PR[x.prio]||PR[2]}</dd>${x.song?`<dt>Luister eerst</dt><dd>${esc(x.song)}</dd>`:''}${x.max?`<dt>Hoogste prijs</dt><dd>€ ${esc(x.max)}</dd>`:''}${h.length?`<dt>Te leen bij</dt><dd>${esc(and(h))}</dd>`:''}${g?`<dt>Cadeau van</dt><dd>${esc(P(x.gift).name)}</dd>`:''}</dl>
+<div class="act">${mine||!me?`<button class="hot" data-buy="${esc(x.id)}">Gescoord, zet bij mijn platen</button>`.replace('mijn platen',mine?'mijn platen':'de platen van '+esc(P(x.owner).name)):x.gift?(x.gift===me?`<button class="hot" data-gift="${esc(x.id)}">Toch niet geven</button>`:''):`<button class="hot" data-gift="${esc(x.id)}">Ik geef deze</button>`}${links(x)}<button data-wedit="${esc(x.id)}">Aanpassen</button></div><p class="err" id="er" role="alert"></p>`))}
 
-function samen(){$('key').innerHTML=people.map(p=>`<span><i style="background:${hx(p.color)}"></i>${esc(p.name)}, ${recs.filter(r=>r.owner===p.id).length}</span>`).join('');
+function samen(){$('key').innerHTML=people.map(p=>`<span>${dot(p.color)}${esc(p.name)}, ${recs.filter(r=>r.owner===p.id).length}</span>`).join('');
 const D={};for(const r of recs)if(r.year){const d=Math.floor(r.year/10)*10;(D[d]??={})[r.owner]=(D[d][r.owner]||0)+1}
 const S=o=>Object.values(o).reduce((a,b)=>a+b,0),mx=Math.max(1,...Object.values(D).map(S));
-$('decs').innerHTML=Object.keys(D).sort().map(d=>`<div class="dr"><span>${d}</span><div>${people.map(p=>`<i style="width:${(D[d][p.id]||0)/mx*100}%;background:${hx(p.color)}"></i>`).join('')}</div><span>${S(D[d])}</span></div>`).join('')||'<p>Nog geen platen in de kast.</p>';
+$('decs').innerHTML=Object.keys(D).sort().map(d=>`<div class="dr"><span>${d}</span><div>${people.map(p=>`<i style="width:${(D[d][p.id]||0)/mx*100}%;background:${hx(p.color)}"></i>`).join('')}</div><span>${S(D[d])}</span></div>`).join('')||'<p>Nog geen platen.</p>';
 const A={};for(const r of recs){const k=nm(r.artist);(A[k]??={n:0,a:r.artist,w:new Set}).n++;A[k].w.add(r.owner)}
-$('tops').innerHTML=Object.values(A).sort((a,b)=>b.n-a.n).slice(0,8).map(x=>`<li><span>${esc(x.a)} <small>(${esc(and([...x.w].map(i=>P(i).name)))})</small></span><span>${x.n}</span></li>`).join('');
+$('tops').innerHTML=Object.values(A).sort((a,b)=>b.n-a.n).slice(0,8).map(x=>`<li><span>${esc(x.a)} <small>${esc(and([...x.w].map(i=>P(i).name)))}</small></span><span>${x.n}</span></li>`).join('');
 const K={};for(const r of recs)(K[key(r)]??=[]).push(r);const du=Object.values(K).filter(l=>new Set(l.map(r=>r.owner)).size>1);
 $('dup').innerHTML=du.length?`<ul class="pl">${du.map(l=>`<li><span><b>${esc(l[0].title)}</b><br>${esc(l[0].artist)}</span><span>${esc(and([...new Set(l.map(r=>P(r.owner).name))]))}</span></li>`).join('')}</ul>`:'<p>Nog geen dubbele. Zodra jullie allemaal platen hebben toegevoegd, zie je hier welke albums meer dan één keer in de groep staan.</p>';
 const lo=wish.map(w=>[w,recs.filter(r=>r.owner!==w.owner&&key(r)===key(w))]).filter(x=>x[1].length);
 $('loan').innerHTML=lo.length?`<ul class="pl">${lo.map(([w,l])=>`<li><span><b>${esc(w.title)}</b><br>${esc(w.artist)}</span><span>${esc(P(w.owner).name)} kan lenen van ${esc(and([...new Set(l.map(r=>P(r.owner).name))]))}</span></li>`).join('')}</ul>`:'<p>Staat een plaat van je verlanglijst al bij een vriend in de kast? Dan verschijnt die hier.</p>';
-$('ppl').innerHTML=people.map(p=>`<li><span><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${hx(p.color)};margin-right:9px"></i>${esc(p.name)}</span><span><button data-p="${esc(p.id)}">Aanpassen</button></span></li>`).join('')}
+$('ppl').innerHTML=people.map(p=>`<li><span>${dot(p.color)}&ensp;${esc(p.name)}</span><span><button data-p="${esc(p.id)}">Aanpassen</button></span></li>`).join('')}
 
 function opts(){const s=(el,h)=>{const v=el.value;if(el._h!==h){el.innerHTML=el._h=h;el.value=v;if(el.selectedIndex<0)el.selectedIndex=0}};
 s($('me'),'<option value="">kies je naam</option>'+people.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''));$('me').value=people.some(p=>p.id===me)?me:'';
@@ -193,14 +195,15 @@ function toast(t,undo){clearTimeout(T);const b=$('toast');b.hidden=false;b.first
 const clean=o=>{const r={};for(const k in o)if(k!=='id'&&o[k]!==''&&o[k]!=null&&o[k]!==false)r[k]=o[k];return r};
 async function save(col,id,o){if(!db)throw{code:'unavailable'};const ref=id?db.doc(col+'/'+id):db.collection(col).doc();await ref.set(clean(o));return ref.id}
 async function del(col,o,t){await db.doc(col+'/'+o.id).delete();toast(t,()=>save(col,o.id,o))}
+const sheet=(r,h,spin)=>`<div class="det${spin?' spin':''}" style="--c:${mix(r.color,0,.55)}"><button class="x" data-a="x" aria-label="Sluiten">×</button><div class="stage">${disc(r.color)}<div class="sl">${cover(r)}</div></div><div class="info">${h}</div></div>`;
 const show=h=>{const d=$('dlg');d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0};
 const close=()=>{$('dlg').close()};$('dlg').addEventListener('close',()=>{open=frm=null;snap()});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg')&&!frm)close()});
 
 function detail(id,spin){const r=recs.find(x=>x.id===id);if(!r)return;open=id;frm=null;const o=others(r);
-show(`<div class="det" style="--c:${mix(r.color,0,.55)}"><div class="stage">${disc(r.color)}<div class="sl">${cover(r)}</div></div><div class="info">${spin?'<p><b>Vandaag draai je</b></p>':''}<h2>${esc(r.title)}</h2><p>${esc(r.artist)}</p><dl>${r.year?`<dt>Jaar</dt><dd>${esc(r.year)}</dd>`:''}<dt>In de kast van</dt><dd>${esc(P(r.owner).name)}</dd>${o.length?`<dt>Ook bij</dt><dd>${esc(and(o))}</dd>`:''}${r.note?`<dt>Notitie</dt><dd>${esc(r.note)}</dd>`:''}</dl>
-<div class="act">${spin?'<button class="hot" data-a="again">Nog een keer</button>':''}<button data-a="edit">Aanpassen</button>${assets?`<label class="b" for="foto">${r.cover?'Andere hoesfoto':'Foto van de hoes'}<input id="foto" type="file" accept="image/*" hidden></label>${filt().some(x=>!x.cover&&x.id!==id)?'<button data-a="next">Volgende zonder foto</button>':''}`:''}<button data-a="del">Verwijderen</button>${links(r)}<button data-a="x">Sluiten</button></div><p class="err" id="er" role="alert"></p></div></div>`)}
-const sws=c=>`<div class="full"><b>Kleur van de rug</b><div class="sw" id="f-color" data-v="${hx(c)}">${[...new Set([hx(c),...PAL])].map(x=>`<button type="button" data-c="${x}" style="--c:${x}" aria-label="Kleur ${x}" aria-pressed="${x===hx(c)}"></button>`).join('')}</div></div>`;
+show(sheet(r,`${spin?'<p><b>Vandaag draai je</b></p>':''}<h2>${esc(r.title)}</h2><p>${esc(r.artist)}</p><dl>${r.year?`<dt>Jaar</dt><dd>${esc(r.year)}</dd>`:''}<dt>Van</dt><dd>${esc(P(r.owner).name)}</dd>${o.length?`<dt>Ook bij</dt><dd>${esc(and(o))}</dd>`:''}${r.note?`<dt>Notitie</dt><dd>${esc(r.note)}</dd>`:''}</dl>
+<div class="act">${spin?'<button class="hot" data-a="again">Nog een keer</button>':''}${links(r)}<button data-a="edit">Aanpassen</button><button data-a="del">Verwijderen</button>${assets?`<label class="b" for="foto">${r.cover?'Andere hoesfoto':'Foto van de hoes'}<input id="foto" type="file" accept="image/*" hidden></label>${filt().some(x=>!x.cover&&x.id!==id)?'<button data-a="next">Volgende zonder foto</button>':''}`:''}</div><p class="err" id="er" role="alert"></p>`,spin))}
+const sws=c=>`<div class="full"><b>Kleur</b><div class="sw" id="f-color" data-v="${hx(c)}">${[...new Set([hx(c),...PAL])].map(x=>`<button type="button" data-c="${x}" style="--c:${x}" aria-label="Kleur ${x}" aria-pressed="${x===hx(c)}"></button>`).join('')}</div></div>`;
 const F=(k,l,v,x='',c='')=>`<label class="${c}" for="f-${k}">${l}<input id="f-${k}" value="${esc(v??'')}" ${x}></label>`;
 const who=v=>`<label for="f-owner">Van wie<select id="f-owner">${people.map(p=>`<option value="${esc(p.id)}"${p.id===v?' selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`;
 const foot=(del)=>`<p class="err full" id="er" role="alert"></p><div class="full act"><button class="hot" type="submit">Opslaan</button><button type="button" data-a="x">Annuleren</button>${del?'<button type="button" data-a="del">Verwijderen</button>':''}</div>`;
@@ -228,24 +231,26 @@ $('dlg').addEventListener('change',async e=>{if(e.target.id!=='foto')return;cons
 try{const b=await createImageBitmap(f),n=Math.min(b.width,b.height),c=document.createElement('canvas');c.width=c.height=Math.min(700,n);c.getContext('2d').drawImage(b,(b.width-n)/2,(b.height-n)/2,n,n,0,0,c.width,c.width);const u=await assets.upload(await new Promise(k=>c.toBlob(k,'image/jpeg',.85)));const old=r.cover;await db.doc('records/'+r.id).update({cover:u.id});r.cover=u.id;if(open===r.id)detail(r.id);if(old)assets.delete(old).catch(()=>{})}catch(x){$('er')&&($('er').textContent=x?.message&&!x.code?'Deze foto kan ik niet lezen. Probeer een jpg of png.':x?.message||why(x))}});
 let last;function spin(){const l=filt();if(!l.length)return toast('Er staat hier nog niets om te draaien');let r;do r=l[Math.random()*l.length|0];while(l.length>1&&r.id===last);last=r.id;detail(r.id,1)}
 
-document.querySelector('main').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-if(d.r)detail(d.r);else if('w'in d){sel=d.w;LS.set('sel',sel);draw()}else if(d.bulk)form('bulk',null,{owner:d.bulk});else if(d.wedit)form('wish',d.wedit);else if(d.p)form('person',d.p);
-else if(d.buy){const w=wish.find(x=>x.id===d.buy);if(!w)return;b.disabled=true;try{const id=await save('records',null,{owner:w.owner,artist:w.artist,title:w.title,year:w.year,color:w.color,sort:w.sort,at:Date.now()});await db.doc('wishes/'+w.id).delete();toast(w.title+' staat in de kast',async()=>{await save('wishes',w.id,w);await db.doc('records/'+id).delete()})}catch(x){toast(why(x));b.disabled=false}}
-else if(d.gift){const w=wish.find(x=>x.id===d.gift);if(!w)return;b.disabled=true;try{await save('wishes',w.id,{...w,gift:w.gift===me?null:me})}catch(x){toast(why(x));b.disabled=false}}});
-$('add').onclick=()=>form('rec');$('wadd').onclick=()=>form('wish',null,{owner:$('wwho').value});$('padd').onclick=()=>form('person');$('rnd').onclick=spin;
-$('q').oninput=$('srt').onchange=$('dec').onchange=$('wwho').onchange=$('wpr').onchange=draw;$('vw').onchange=()=>{LS.set('vw',$('vw').value);draw()};
+for(const root of[document.querySelector('main'),$('dlg')])root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.r)detail(d.r);else if(d.wi)wdetail(d.wi);else if('spin'in d)spin();else if('w'in d){sel=d.w;LS.set('sel',sel);draw()}else if(d.bulk)form('bulk',null,{owner:d.bulk});else if(d.wedit)form('wish',d.wedit);else if(d.p)form('person',d.p);
+else if(d.buy){const w=wish.find(x=>x.id===d.buy);if(!w)return;b.disabled=true;try{const id=await save('records',null,{owner:w.owner,artist:w.artist,title:w.title,year:w.year,color:w.color,sort:w.sort,at:Date.now()});await db.doc('wishes/'+w.id).delete();close();toast(w.title+' staat nu bij de platen',async()=>{await save('wishes',w.id,w);await db.doc('records/'+id).delete()})}catch(x){toast(why(x));b.disabled=false}}
+else if(d.gift){const w=wish.find(x=>x.id===d.gift);if(!w)return;b.disabled=true;try{await save('wishes',w.id,{...w,gift:w.gift===me?null:me});close();toast(w.gift===me?'Niet meer gereserveerd':'Gereserveerd als cadeau')}catch(x){toast(why(x));b.disabled=false}}});
+$('add').onclick=()=>form('rec');$('wadd').onclick=()=>form('wish',null,{owner:$('wwho').value});$('padd').onclick=()=>form('person');
+{const z=$('az'),go=e=>{const b=document.elementFromPoint(z.getBoundingClientRect().left+12,e.clientY)?.closest('[data-l]');if(b)jump(b.dataset.l)},jump=k=>document.querySelector(`.lt[data-k="${k}"]`)?.nextElementSibling.scrollIntoView();let on=0;
+z.onpointerdown=e=>{on=1;z.setPointerCapture(e.pointerId);go(e)};z.onpointermove=e=>{if(on)go(e)};z.onpointerup=z.onpointercancel=()=>on=0;z.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&!e.detail)jump(b.dataset.l)}}
+$('q').oninput=$('srt').onchange=$('dec').onchange=$('wwho').onchange=$('wpr').onchange=draw;$('vw').onclick=()=>{vw=vw==='h'?'l':'h';LS.set('vw',vw);draw()};
 $('me').onchange=()=>{me=$('me').value;LS.set('me',me);if(me&&$('wwho')._h)$('wwho').value=me;draw()};
 $('csv').onclick=async()=>{const c=v=>{v=String(v??'');if(/^[=+@-]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},t='\ufeff'+[['Soort','Van','Artiest','Album','Jaar','Notitie'],...recs.map(r=>['Plaat',P(r.owner).name,r.artist,r.title,r.year,r.note]),...wish.map(r=>['Wens',P(r.owner).name,r.artist,r.title,r.year,r.why])].map(l=>l.map(c).join(';')).join('\r\n');try{await dl.save({filename:'platenkast.csv',data:t})}catch{toast('Het bestand is niet bewaard')}};
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
 // buiten Claude (bijvoorbeeld op GitHub Pages): alleen kijken, uit platen.json
 async function kijk(){document.body.classList.add('ro');$('ro').innerHTML='Dit is de kijkversie. Aanpassen kan in <a href="https://claude.ai/artifact/QgAKeEDLWZCkLVNKFsKt8Q">de gedeelde platenkast</a>';try{const d=await(await fetch('platen.json')).json();people=d.people;recs=d.records;wish=d.wishes;$('msg').hidden=true;draw()}catch{$('msg').textContent='De platen konden niet laden. Open de site via een webadres, niet als los bestand.'}}
-async function start(h){if(h?.me!=null)me=h.me;sel=h?.sel??LS.get('sel')??'';$('vw').value=LS.get('vw')||'r';route();$('csv').parentNode.parentNode.hidden=true;
+async function start(h){if(h?.me!=null)me=h.me;sel=h?.sel??LS.get('sel')??'';vw=LS.get('vw')==='h'?'h':'l';route();$('csv').parentNode.parentNode.hidden=true;
 if(!window.claude)return kijk();const m=$('msg'),say=t=>{m.textContent=t;m.hidden=!t};
 const t=setTimeout(()=>say('De platen laden nog niet. Controleer je verbinding; zodra het lukt verschijnen ze vanzelf.'),10000);
 window.claude?.use?.('assets').then(a=>assets=a).catch(()=>{});window.claude?.use?.('downloads').then(d=>{dl=d;$('csv').parentNode.parentNode.hidden=!d}).catch(()=>{});
 db=await(window.claude?.use?.('db')??null);if(!db){clearTimeout(t);say('Log in bij Claude om de platenkast te openen.');return}
-let back=h?.kind?h:null;const sub=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));if(!s.metadata.fromCache)got[c]=1;if(got.people&&got.records&&got.wishes){clearTimeout(t);say(people.length?'':'De kast is nog leeg. Voeg onder Samen de eerste persoon toe.');if(back){const b=back;back=null;form(b.kind,b.id,b.v)}}if(sel&&got.people&&!people.some(p=>p.id===sel))sel='';draw()},()=>{clearTimeout(t);say('De verbinding met de platenkast is weg. Open de pagina opnieuw.')});
+let back=h?.kind?h:null;const sub=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));if(!s.metadata.fromCache)got[c]=1;if(got.people&&got.records&&got.wishes){clearTimeout(t);say(people.length?'':'Nog geen platen. Voeg onder Samen de eerste persoon toe.');if(back){const b=back;back=null;form(b.kind,b.id,b.v)}}if(sel&&got.people&&!people.some(p=>p.id===sel))sel='';draw()},()=>{clearTimeout(t);say('De verbinding met de platenkast is weg. Open de pagina opnieuw.')});
 sub('people',l=>people=l.sort((a,b)=>(a.n||99)-(b.n||99)));sub('records',l=>recs=l);sub('wishes',l=>wish=l)}
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
 }</script>
