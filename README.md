@@ -23,4 +23,4 @@ Open daarna http://localhost:8000
 
 De code is open source onder de [MIT-licentie](LICENSE). Je mag die gebruiken, aanpassen en verspreiden.
 
-Albumhoezen vallen niet onder die licentie. Ze zijn auteursrechtelijk beschermd en de rechten liggen bij de platenlabels, ontwerpers en fotografen. Daarom staan ze niet in deze repo: de kijkversie toont zelfgetekende, abstracte hoesjes.
+Albumhoezen vallen niet onder die licentie. Ze zijn auteursrechtelijk beschermd en de rechten liggen bij de platenlabels, ontwerpers en fotografen. Daarom staan ze niet in deze repo: de kijkversie toont eigen zeefdrukhoesjes, die `index.html` zelf tekent. Die vallen wel onder de MIT-licentie.

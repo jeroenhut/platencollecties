@@ -63,7 +63,7 @@ main{padding-bottom:48px;min-height:75vh}
 .az{position:fixed;right:0;bottom:calc(var(--tab) + 10px);z-index:4;display:none;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none;padding:4px 0}
 .az button{all:unset;cursor:pointer;width:26px;height:min(19px,calc((100dvh - 230px)/26));font-size:12px;font-weight:700;text-align:center;color:var(--act);display:grid;place-items:center}.az button:focus-visible{outline:2px solid var(--act)}
 @media(max-width:719px){.az.on{display:flex}.haz{padding-right:16px}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 14px;padding-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 14px;padding-top:14px;align-items:start}
 .cv{background:none;border-radius:0;padding:0;display:block;text-align:left;font-weight:400}.cv:hover{background:none}.cv:hover b{text-decoration:underline}
 .cv svg,.cv img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .cv b{display:block;margin-top:9px;line-height:1.22;font-weight:650;overflow-wrap:anywhere}.cv span{display:block;font-size:14px;color:var(--mut);margin-top:2px}
@@ -120,6 +120,7 @@ form{padding:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap
 </div></div></section>
 </main>
 <footer><div class="w"><span id="ro">Samen bijgehouden door de groep</span><a href="https://github.com/jeroenhut/platencollecties" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.600 7.600 0 0 1 4 0c1.500-1 2.200-.8 2.200-.8.4 1.100.2 1.900.1 2.100.5.5.8 1.200.8 2.100 0 3.100-1.900 3.700-3.600 3.900.3.300.5.800.5 1.500v2.200c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg>Code op GitHub</a></div></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="zf0" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="1" cy="1" r=".7" fill="#fff" opacity=".38"/></pattern><pattern id="zf1" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="1" cy="1" r=".7" fill="#000" opacity=".3"/></pattern></defs></svg>
 <dialog id="dlg" aria-label="Plaat"></dialog>
 <div id="toast" role="status" hidden><span></span><button>Ongedaan maken</button></div>
 
@@ -135,10 +136,27 @@ const nm=o=>{const a=String(o??'');return norm(a.replace(/ (&|and) the e street 
 const P=id=>people.find(p=>p.id===id)||{name:'Iemand',color:'#8c8a88'};
 const sk=r=>norm(r.sort||r.artist);
 const mix=(c,t,a)=>{c=hx(c);return'#'+[1,3,5].map(i=>Math.round(parseInt(c.substr(i,2),16)*(1-a)+t*a).toString(16).padStart(2,'0')).join('')};
-// eigen abstracte hoezen, geen kopie van echte
-function art(r){const h=hash(key(r)),c=hx(r.color),l=lum(c)>135,a=mix(c,l?0:255,.72),b=PAL[(h>>4)%PAL.length],m=mix(c,l?0:255,.25),x=40+h%120,k=h%7,R=n=>Array.from({length:n},(_,i)=>i);
-const s=[()=>R(5).map(i=>`<circle cx="${x}" cy="200" r="${150-i*28}" fill="${[b,c,a,m,b][i]}"/>`),()=>R(7).map(i=>`<path d="M0 ${20+i*28}h200v14H0z" fill="${[b,a,m][i%3]}"/>`),()=>R(16).map(i=>`<circle cx="${25+i%4*50}" cy="${25+(i>>2)*50}" r="${8+(h>>i)%15}" fill="${[b,a,m][(h>>i)%3]}"/>`),()=>R(4).map(i=>`<path d="M${i*50} 200a50 50 0 0 1 100 0z M${i*50-50} 130a50 50 0 0 1 100 0z" fill="${[b,m,a,b][i]}"/>`),()=>R(5).map(i=>`<path d="M0 ${70+i*28}q50 -${30+h%30} 100 0t100 0V200H0z" fill="${[m,b,a,c,b][i]}"/>`),()=>`<path d="M0 0h110v90H0z" fill="${b}"/><path d="M110 90h90v110h-90z" fill="${m}"/><circle cx="110" cy="90" r="${40+h%26}" fill="${a}"/>`,()=>R(6).map(i=>`<path d="M${i*44-60} 200L${i*44+70} 0h20L${i*44-40} 200z" fill="${[b,a,m][i%3]}"/>`)][k]();
-return`<svg viewBox="0 0 200 200" role="img" aria-label="Getekende hoes"><path fill="${c}" d="M0 0h200v200H0z"/>${[].concat(s).join('')}</svg>`}
+// eigen zeefdrukhoesjes: vormen, kleuren en letters komen uit de code, niet van echte hoezen
+const INK=[['#f3ead6','#d8412f','#1f5c8b','#1d2433'],['#f6e3b4','#e2702b','#13705f','#2a1b2e'],['#e4ecdf','#f0a51e','#2c4f9e','#17233c'],['#f4dcd0','#c22f52','#2b8a86','#28183a'],['#ece7dc','#3b7d3f','#e6632f','#1c2a22'],['#dfe8f0','#e4b81c','#c63a35','#182a4a'],['#f5efe0','#6a4fa3','#ef8a2c','#231a3d'],['#e9e2c8','#0f8193','#dc4b3c','#132c38']];
+function art(r){let h=hash(key(r))||1;const R=(a,b)=>{h^=h<<13;h^=h>>>17;h^=h<<5;h>>>=0;return a+h%(b-a+1)},N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');R(0,1);R(0,1);
+let[p,a,b,d]=INK[R(0,7)];const inv=R(0,3)===0,bg=inv?d:p,ink=inv?p:d;if(R(0,1))[a,b]=[b,a];
+const x=R(50,150),q=R(10,18),z=R(30,46),v=[
+()=>[`<circle cx="${x}" cy="60" r="${z}"/>`,N(5,i=>`<path d="M0 ${40+i*16}h200v${3+i*2}H0z"/>`)],
+()=>[N(3,i=>`<path d="M0 ${34+i*30}q25-${q} 50 0t50 0 50 0 50 0v14q-25 ${q}-50 0t-50 0-50 0-50 0z"/>`),N(2,i=>`<circle cx="${x/2+i*85}" cy="${40+i*30}" r="${z/2+4}"/>`)],
+()=>[N(18,i=>`<circle cx="${20+i%6*32}" cy="${22+(i/6|0)*36}" r="${R(5,15)}"/>`),`<path d="M${x-40} 0h${q*3}v116h-${q*3}z"/>`],
+()=>[N(4,i=>`<path d="M${i*50} 116V${R(35,70)}a25 25 0 0 1 50 0V116z"/>`),`<circle cx="${x}" cy="40" r="${z-12}"/>`],
+()=>[N(6,i=>`<path d="M${i*40-50} 116L${i*40+10} 0h${q}L${i*40-50+q} 116z"/>`),`<path d="M${x-45} 26h90v64h-90z"/>`],
+()=>[N(4,i=>`<circle cx="${x}" cy="58" r="${52-i*13}" fill="none" stroke-width="6"/>`).replace(/fill="none"/g,'fill="none" stroke="currentColor"'),`<path d="M0 ${R(50,64)}h200v${q}H0z"/>`],
+()=>[N(12,i=>`<path d="M${x} 58l-5-70h10z" transform="rotate(${i*30} ${x} 58)"/>`),`<circle cx="${x}" cy="58" r="${z-10}"/>`],
+()=>[N(8,i=>`<path d="M${i*25+3} ${R(10,85)}h19V116h-19z"/>`),`<path d="M0 ${R(60,85)}L200 ${R(20,60)}v${q}L0 ${R(88,104)}z"/>`],
+()=>[N(7,i=>`<path d="M${i*32-6} 58q16-${z} 32 0-16 ${z}-32 0z"/>`),N(7,i=>`<path d="M${i*32+10} 22q12-16 24 0-12 16-24 0zM${i*32+10} 94q12-16 24 0-12 16-24 0z"/>`)],
+()=>[N(4,i=>`<path d="M0 ${22+i*26}l25-14 25 14 25-14 25 14 25-14 25 14 25-14 25 14v11l-25-14-25 14-25-14-25 14-25-14-25 14-25-14-25 14z"/>`),`<circle cx="${x}" cy="58" r="${z}"/>`],
+()=>[N(5,i=>`<rect x="${R(-20,110)}" y="${8+i*21}" width="${R(60,130)}" height="14" rx="7"/>`),N(3,i=>`<circle cx="${R(20,180)}" cy="${20+i*38}" r="${R(8,16)}"/>`)],
+()=>[`<path d="M${x-50} 116a50 50 0 0 1 100 0z"/><path d="M${x-50} 0a50 50 0 0 0 100 0z"/>`,N(6,i=>`<path d="M${i*36+4} 50h14v16h-14z"/>`)]][R(0,11)]();
+// titel in hoogstens vier regels, zo groot als past
+const t=String(r.title).toUpperCase(),W=t.split(/\s+/),L=[''],mx=Math.max(9,Math.ceil(t.length/3),...W.map(w=>Math.min(w.length,16)));for(const w of W){const l=L.at(-1);if(l&&(l+' '+w).length>mx)L.push(w);else L[L.length-1]=(l+' '+w).trim()}if(L.length>4)L.splice(4);
+const m=Math.max(...L.map(l=>l.length)),f=Math.min(38,176/(m*.6),49/(L.length*.95-.15)),up=R(0,3)===0,y0=up?14:126,bl=inv?'screen':'multiply';
+return`<svg viewBox="0 0 200 200" role="img" aria-label="Eigen ontwerp voor ${esc(r.title)}"><path fill="${bg}" d="M0 0h200v200H0z"/><svg y="${up?84:0}" width="200" height="116" viewBox="0 0 200 116"><g fill="${a}" color="${a}">${v[0]}</g><g fill="${b}" color="${b}" style="mix-blend-mode:${bl}" transform="translate(2.500 2)">${v[1]}</g><path fill="url(#zf${inv?1:0})" d="M0 0h200v116H0z"/></svg><g fill="${ink}" font-family="Archivo,Arial Narrow,sans-serif" style="font-stretch:75%"><g font-size="${f.toFixed(1)}" font-weight="800">${L.map((l,i)=>`<text x="12" y="${(y0+f*.8+i*f*.95).toFixed(1)}">${esc(l)}</text>`).join('')}</g><text x="12" y="${up?78:191}" font-size="${Math.min(10.5,176/(String(r.artist).length*.56)).toFixed(1)}" font-weight="600">${esc(r.artist)}</text></g></svg>`}
 let CV={};// hetzelfde album zonder eigen foto leent de hoes van een ander exemplaar
 const cover=r=>{const c=r.cover||CV[key(r)];return/^[\w-]+$/.test(c||'')?`<img src="/_blob/${c}" alt="Hoes van ${esc(r.title)}" loading="lazy">`:art(r)};
 const disc=c=>`<svg class="disc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#111"/>${[90,80,70,60,50].map(r=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#333"/>`).join('')}<path d="M100 100L60 8a100 100 0 0 1 40-8zM100 100l40 92a100 100 0 0 1-40 8z" fill="#ffffff1c"/><circle cx="100" cy="100" r="34" fill="${hx(c)}"/><path d="M78 88h44" stroke="${on(c)}" stroke-width="5"/><circle cx="100" cy="100" r="4" fill="#eee"/></svg>`;
