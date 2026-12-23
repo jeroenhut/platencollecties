@@ -18,3 +18,9 @@ Dezelfde `index.html` werkt ook op een gewone webserver of GitHub Pages. Daar is
     python3 -m http.server
 
 Open daarna http://localhost:8000
+
+## Licentie en rechten
+
+De code is open source onder de [MIT-licentie](LICENSE). Je mag die gebruiken, aanpassen en verspreiden.
+
+Albumhoezen vallen niet onder die licentie. Ze zijn auteursrechtelijk beschermd en de rechten liggen bij de platenlabels, ontwerpers en fotografen. Daarom staan ze niet in deze repo: de kijkversie toont zelfgetekende, abstracte hoesjes.
